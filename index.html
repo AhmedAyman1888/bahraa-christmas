@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎄 ليكي انتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;800&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=28">
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="confetti"></canvas>
+
+<!-- ================= LOGIN ================= -->
+<section id="login" class="screen active">
+  <div class="glass card-login">
+    <div class="big-emoji">🎀</div>
+    <h1 class="title">في حاجة مستنياكي</h1>
+    <p class="muted">بس الأول… اثبتي إنك انتي 😌</p>
+    <form id="loginForm" autocomplete="off">
+      <input id="nameInput" type="text" placeholder="اسمك" required>
+      <input id="passInput" type="text" placeholder="الباسورد" required autocomplete="off">
+      <p class="pass-hint">الباسورد تاريخ (يوم - شهر - سنة) 🗓️</p>
+      <button type="submit" class="btn">ادخلي 🤍</button>
+    </form>
+    <p id="loginMsg" class="login-msg"></p>
+  </div>
+</section>
+
+<!-- ================= COUNTDOWN ================= -->
+<section id="countdown" class="screen">
+  <div class="countdown-wrap">
+    <p class="muted" id="hello"></p>
+    <h1 class="title">استني شوية… في حاجة مستنياكي 🎁</h1>
+    <div class="timer">
+      <div class="t-box"><span id="cdDays">00</span><small>يوم</small></div>
+      <div class="t-box"><span id="cdHours">00</span><small>ساعة</small></div>
+      <div class="t-box"><span id="cdMin">00</span><small>دقيقة</small></div>
+      <div class="t-box"><span id="cdSec">00</span><small>ثانية</small></div>
+    </div>
+    <p class="muted" id="cdNote"></p>
+    <div class="peek-gift">🎁</div>
+  </div>
+</section>
+
+<!-- ================= GIFT ================= -->
+<section id="gift" class="screen">
+  <div class="gift-wrap">
+    <h1 class="title">Merry Christmas 🎄</h1>
+    <p class="muted">دوسي على الهدية</p>
+    <div class="giftbox" id="giftBox">
+      <div class="lid"><div class="bow"></div></div>
+      <div class="box"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MAIN ================= -->
+<main id="main" class="screen">
+
+  <header class="hero">
+    <p class="script">Merry Christmas</p>
+    <h1 class="title huge" id="heroName"></h1>
+    <p class="muted">الموقع ده معمول عشانك انتي بس… انزلي براحتك 👇</p>
+    <div class="scroll-hint">⌄</div>
+  </header>
+
+  <!-- Counter -->
+  <section class="block reveal" id="counterSec">
+    <h2 class="sec-title">بقالنا مع بعض</h2>
+    <div class="timer small" id="togetherTimer">
+      <div class="t-box"><span id="tgDays">0</span><small>يوم</small></div>
+      <div class="t-box"><span id="tgHours">0</span><small>ساعة</small></div>
+      <div class="t-box"><span id="tgMin">0</span><small>دقيقة</small></div>
+      <div class="t-box"><span id="tgSec">0</span><small>ثانية</small></div>
+    </div>
+    <p class="muted">…وكل ثانية فيهم كانت تستاهل</p>
+    <div id="nextMeetWrap" class="next-meet hidden">
+      <h3>المقابلة الجاية بعد ✈️</h3>
+      <div class="timer small">
+        <div class="t-box"><span id="nmDays">0</span><small>يوم</small></div>
+        <div class="t-box"><span id="nmHours">0</span><small>ساعة</small></div>
+        <div class="t-box"><span id="nmMin">0</span><small>دقيقة</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tree -->
+  <section class="block reveal">
+    <h2 class="sec-title">شجرة ذكرياتنا 🎄</h2>
+    <p class="muted">جوه كل كورة دهبي بتلمع ذكرى ليكي… دوسي عليها عشان تفتحيها ✨</p>
+    <div class="tree-frame"><canvas id="tree3d"></canvas></div>
+    <p class="tree-count" id="treeCount"></p>
+  </section>
+
+  <!-- Distance -->
+  <section class="block reveal">
+    <h2 class="sec-title">المسافة اللي بينّا</h2>
+    <div class="map-wrap"><svg id="map" viewBox="0 0 600 340"></svg></div>
+    <p class="distance-line">بينّا <b id="kmNum">0</b> كم… ومع ذلك انتي أقرب حد ليا 🤍</p>
+    <p class="muted travel" id="travelLine"></p>
+  </section>
+
+  <!-- Voice note -->
+  <section class="block reveal" id="voiceSec">
+    <h2 class="sec-title" id="voiceTitle"></h2>
+    <button class="voice-btn" id="voiceBtn"><span class="vb-icon">▶</span>
+      <span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    </button>
+    <audio id="voiceAudio" preload="none"></audio>
+  </section>
+
+  <!-- Scratch cards -->
+  <section class="block reveal">
+    <h2 class="sec-title">كروت الخربشة 🎀</h2>
+    <p class="muted">اخربشي كل كارت بصباعك وشوفي إيه تحته 👀</p>
+    <div class="scratch-grid" id="scratchGrid"></div>
+  </section>
+
+  <!-- Jar -->
+  <section class="block reveal">
+    <h2 class="sec-title">برطمان "بحبك عشان…"</h2>
+    <p class="muted">دوسي على البرطمان وطلّعي ورقة 🎀</p>
+    <div class="jar-frame"><canvas id="jar3d"></canvas><div class="jar-hint" id="jarHint">دوسي هنا 👆</div></div>
+    <p class="muted" id="reasonCount"></p>
+  </section>
+
+  <!-- Quiz -->
+  <section class="block reveal">
+    <h2 class="sec-title">تعرفيني قد إيه؟ 🤔</h2>
+    <div class="quiz glass" id="quiz"></div>
+  </section>
+
+  <!-- Wish lantern -->
+  <section class="block reveal" id="lanternSec">
+    <h2 class="sec-title">فانوس الأمنيات 🏮</h2>
+    <p class="muted">اكتبي أمنيتك لسنة 2027… واطلقيها للسما ✨</p>
+    <div class="lantern-frame"><canvas id="lantern3d"></canvas></div>
+    <div class="wish-box" id="wishBox">
+      <textarea id="wishInput" maxlength="120" rows="2" placeholder="أمنيتي إن…"></textarea>
+      <button class="btn" id="wishBtn">اطلقيها 🏮</button>
+    </div>
+    <p class="wish-msg" id="wishMsg"></p>
+  </section>
+
+  <!-- Bouquet -->
+  <section class="block reveal" id="bouquetSec">
+    <h2 class="sec-title">وده بوكيه ليكي 💐</h2>
+    <p class="muted">معمول كله بالكود 🎀 لفّيه بصباعك وقرّبي عليه</p>
+    <div class="bouquet-frame" id="bouquetFrame"><canvas id="bouquet"></canvas></div>
+    <p class="bouquet-msg" id="bouquetMsg"></p>
+    <button class="btn ghost" id="replayBouquet">ازرعيه تاني 🌱</button>
+  </section>
+
+  <!-- Final letter -->
+  <section class="block reveal" id="letterSec">
+    <h2 class="sec-title">وآخر حاجة…</h2>
+    <div class="letter paper-bg"><p id="letterText"></p><span class="caret">|</span></div>
+    <div class="finale hidden" id="finale">
+      <p class="script big">Merry Christmas</p>
+      <p class="title" id="finaleName"></p>
+      <p class="muted" id="signature"></p>
+    </div>
+  </section>
+
+  <footer class="foot">صُنع بكل الحب 🤍</footer>
+</main>
+
+<!-- Modals -->
+<div class="modal hidden" id="photoModal">
+  <div class="polaroid">
+    <button class="close" data-close>✕</button>
+    <div class="photo-box"><img id="pmImg" alt=""><div class="ph-fallback" id="pmFallback">📷<br>الصورة لسه هتتحط</div></div>
+    <p class="pm-date" id="pmDate"></p>
+    <p class="pm-cap" id="pmCap"></p>
+    <div class="pm-nav"><span id="pmIdx"></span></div>
+  </div>
+</div>
+<div class="modal hidden" id="letterModal">
+  <div class="letter-open paper-bg">
+    <button class="close" data-close>✕</button>
+    <div class="lm-icon" id="lmIcon"></div>
+    <h3 id="lmTitle"></h3>
+    <p id="lmText"></p>
+  </div>
+</div>
+
+<button class="music-btn hidden" id="musicBtn" title="الأغنية">🎵</button>
+<audio id="song" loop preload="auto"></audio>
+
+<script src="config.js?v=28"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module" src="bouquet3d.js?v=28"></script>
+<script type="module" src="jar3d.js?v=28"></script>
+<script type="module" src="lantern3d.js?v=28"></script>
+<script type="module" src="tree3d.js?v=28"></script>
+<script src="app.js?v=28"></script>
+</body>
+</html>
